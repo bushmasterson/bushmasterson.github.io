@@ -123,7 +123,7 @@ export function initSnake(): void {
 
   const maxDt = (): number => tickMs() * MAX_DT_FACTOR;
 
-  const dpr = window.devicePixelRatio || 1;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const W = GRID * CELL;
   const H = GRID * CELL;
 
@@ -460,6 +460,21 @@ export function initSnake(): void {
   };
 
   window.addEventListener('keydown', (e) => {
+    if (overlay?.classList.contains('is-visible')) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        enterIdle();
+        canvas.focus();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        overlayRestartBtn?.focus();
+      }
+      return;
+    }
+
     const active = document.activeElement as HTMLElement | null;
     if (active) {
       const tag = active.tagName.toLowerCase();
@@ -474,13 +489,6 @@ export function initSnake(): void {
     }
 
     const key = e.key.toLowerCase();
-
-    if (e.key === 'Escape' && dead && overlay && !overlay.hidden) {
-      e.preventDefault();
-      enterIdle();
-      canvas.focus();
-      return;
-    }
 
     if (key === '1') {
       setDifficulty('low');

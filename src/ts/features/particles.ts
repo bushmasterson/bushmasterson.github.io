@@ -20,9 +20,8 @@ export function initParticles(
 
   const pointer = { x: null as number | null, y: null as number | null };
 
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedData = window.matchMedia('(prefers-reduced-data: reduce)');
 
   function readColors(): void {
     cursorRGB = rgbTriple(
@@ -63,7 +62,7 @@ export function initParticles(
   }
 
   function resetCanvas(): void {
-    dpr = window.devicePixelRatio || 1;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
 
@@ -108,6 +107,7 @@ export function initParticles(
   }
 
   function updatePointer(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') return;
     pointer.x = event.clientX;
     pointer.y = event.clientY;
   }
@@ -200,28 +200,40 @@ export function initParticles(
   }
 
   function start(): void {
+    if (reducedMotion.matches || reducedData.matches || document.hidden) return;
+    canvas.style.display = '';
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(draw);
   }
 
   function stop(): void {
     cancelAnimationFrame(frame);
+    frame = 0;
   }
 
-  resetCanvas();
+  function syncPreferences(): void {
+    if (reducedMotion.matches || reducedData.matches) {
+      canvas.style.display = 'none';
+      stop();
+      return;
+    }
 
-  if (!reducedMotion) {
-    window.addEventListener('resize', resetCanvas);
-    document.addEventListener('pointermove', updatePointer);
-    document.addEventListener('pointerleave', clearPointer);
-    document.addEventListener('pointercancel', clearPointer);
-    window.addEventListener('themechange', readColors);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stop();
-      else start();
-    });
+    canvas.style.display = '';
+    resetCanvas();
     start();
-  } else {
-    canvas.style.display = 'none';
   }
+
+  window.addEventListener('resize', resetCanvas, { passive: true });
+  document.addEventListener('pointermove', updatePointer, { passive: true });
+  document.addEventListener('pointerleave', clearPointer, { passive: true });
+  document.addEventListener('pointercancel', clearPointer, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+  window.addEventListener('themechange', readColors);
+  reducedMotion.addEventListener('change', syncPreferences);
+  reducedData.addEventListener('change', syncPreferences);
+  window.addEventListener('pagehide', stop, { once: true });
+  syncPreferences();
 }
