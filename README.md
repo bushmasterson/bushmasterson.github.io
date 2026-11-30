@@ -48,7 +48,7 @@ use `ghflow` from the repository root:
 | `ghflow start <name>`   | Create and publish `feature/<name>` from `origin/main` |
 | `ghflow save "message"` | Verify, stage all changes, commit, and push            |
 | `ghflow pr`             | Verify, push, then interactively create a PR to `main` |
-| `ghflow sync`           | Rebase the feature branch on `origin/main` and push    |
+| `ghflow sync`           | Sync origin; fast-forward `main` or rebase and push feature branches |
 | `ghflow status`         | Show Git and pull request status                       |
 
 `save` stages every repository change, so review `git status` first. The `pr`
