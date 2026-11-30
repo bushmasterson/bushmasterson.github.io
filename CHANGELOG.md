@@ -85,6 +85,9 @@ and this project adheres to
 - Improve content and responsive design (#111) —
   [`8946b32`](https://github.com/Bushmasterson/bushmasterson.github.io/commit/8946b32c200bffebe5bba200126bd1ed41d71b00)
 
+- Add one-command development workflow (#128) —
+  [`1d5377f`](https://github.com/Bushmasterson/bushmasterson.github.io/commit/1d5377f1c87f6b1cc4cd738c89904d3abcf001a1)
+
 ### 🐛 Bug Fixes
 
 - Add gitignore and remove unnecessary files —
