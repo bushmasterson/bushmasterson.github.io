@@ -48,11 +48,15 @@ use `ghflow` from the repository root:
 | `ghflow start <name>`   | Create and publish `feature/<name>` from `origin/main`               |
 | `ghflow save "message"` | Verify, stage all changes, commit, and push                          |
 | `ghflow pr`             | Verify, push, then interactively create a PR to `main`               |
+| `ghflow ship "message"` | Verify, commit, push, create a PR, and enable squash auto-merge      |
 | `ghflow sync`           | Sync origin; fast-forward `main` or rebase and push feature branches |
 | `ghflow status`         | Show Git and pull request status                                     |
 
 `save` stages every repository change, so review `git status` first. The `pr`
 command uses GitHub CLI's interactive form and the repository PR template.
+`ship` also stages every repository change; review `git status` first. It runs
+`npm run verify` and queues a squash merge, which completes after required
+GitHub checks pass.
 
 Run `npm run build` before starting `npx serve -l 3000 .` to preview the
 production bundle locally.
