@@ -217,7 +217,13 @@
 
         <div class="projects-toolbar">
           <span class="projects-count">
-            <b class="projects-count-num">4</b> projects
+            <b
+              class="projects-count-num"
+              aria-live="polite"
+              aria-atomic="true"
+              >4</b
+            >
+            projects
           </span>
           <div
             class="project-filters"
@@ -406,9 +412,42 @@
           </div>
         </section>
 
-        <p class="page-footer">
-          <a href="..">← back to home</a>
-        </p>
+        <nav
+          class="page-nav"
+          aria-label="site sections"
+        >
+          <a href="/">home</a>
+          <span
+            class="page-nav-sep"
+            aria-hidden="true"
+            >·</span
+          >
+          <a href="/about/">about</a>
+          <span
+            class="page-nav-sep"
+            aria-hidden="true"
+            >·</span
+          >
+          <a href="/projects/">projects</a>
+          <span
+            class="page-nav-sep"
+            aria-hidden="true"
+            >·</span
+          >
+          <a href="/rules/">rules</a>
+          <span
+            class="page-nav-sep"
+            aria-hidden="true"
+            >·</span
+          >
+          <a href="/social/">social</a>
+          <span
+            class="page-nav-sep"
+            aria-hidden="true"
+            >·</span
+          >
+          <a href="/uses/">uses</a>
+        </nav>
       </article>
     </main>
   </body>
