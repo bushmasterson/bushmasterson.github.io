@@ -36,6 +36,13 @@ updates:
         update-types:
           - minor
           - patch
+      dev-test:
+        patterns:
+          - '@axe-core/*'
+          - '@playwright/*'
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /

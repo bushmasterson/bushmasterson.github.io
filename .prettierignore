@@ -3,6 +3,8 @@ node_modules/
 
 # Generated / vendored
 assets/js/
+playwright-report/
+test-results/
 assets/icons/
 dist/
 _site/
