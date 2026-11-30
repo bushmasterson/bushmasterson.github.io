@@ -121,10 +121,6 @@ try {
     }
 
     'sync' {
-      if ($branch -eq $baseBranch) {
-        throw "There is no feature branch to sync while on $baseBranch."
-      }
-
       & git diff --quiet
       if ($LASTEXITCODE -ne 0) {
         throw 'Commit or stash tracked changes before syncing.'
@@ -138,10 +134,19 @@ try {
         throw 'Commit or move untracked files before syncing.'
       }
 
-      & git fetch origin
+      & git fetch --prune origin
       if ($LASTEXITCODE -ne 0) {
-        throw 'Could not fetch origin.'
+        throw 'Could not fetch and prune origin.'
       }
+
+      if ($branch -eq $baseBranch) {
+        & git merge --ff-only "origin/$baseBranch"
+        if ($LASTEXITCODE -ne 0) {
+          throw "Could not fast-forward $baseBranch to origin/$baseBranch. Local commits were preserved."
+        }
+        break
+      }
+
       & git rebase "origin/$baseBranch"
       if ($LASTEXITCODE -ne 0) {
         throw 'Rebase stopped. Resolve conflicts, then run git rebase --continue or --abort.'

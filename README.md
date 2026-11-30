@@ -43,13 +43,13 @@ HTML5 · CSS3 · TypeScript · Vite · Font Awesome 7
 After adding the repository's `scripts` directory to your PowerShell profile,
 use `ghflow` from the repository root:
 
-| Command                 | Description                                            |
-| ----------------------- | ------------------------------------------------------ |
-| `ghflow start <name>`   | Create and publish `feature/<name>` from `origin/main` |
-| `ghflow save "message"` | Verify, stage all changes, commit, and push            |
-| `ghflow pr`             | Verify, push, then interactively create a PR to `main` |
-| `ghflow sync`           | Rebase the feature branch on `origin/main` and push    |
-| `ghflow status`         | Show Git and pull request status                       |
+| Command                 | Description                                                          |
+| ----------------------- | -------------------------------------------------------------------- |
+| `ghflow start <name>`   | Create and publish `feature/<name>` from `origin/main`               |
+| `ghflow save "message"` | Verify, stage all changes, commit, and push                          |
+| `ghflow pr`             | Verify, push, then interactively create a PR to `main`               |
+| `ghflow sync`           | Sync origin; fast-forward `main` or rebase and push feature branches |
+| `ghflow status`         | Show Git and pull request status                                     |
 
 `save` stages every repository change, so review `git status` first. The `pr`
 command uses GitHub CLI's interactive form and the repository PR template.
