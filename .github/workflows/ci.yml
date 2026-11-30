@@ -16,9 +16,9 @@ permissions:
 
 jobs:
   verify:
-    name: Lint, type, build
+    name: Verify
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
@@ -35,17 +35,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Prettier check
-        run: npx prettier --check .
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium firefox webkit
 
-      - name: TypeScript type check
-        run: npx tsc --noEmit
+      - name: Verify formatting, types, build, accessibility, and dependencies
+        run: npm run verify
 
-      - name: Build with Vite
-        run: npx vite build
-
-      - name: Verify build output
-        run: |
-          test -s assets/js/main.js || (echo "main.js missing or empty" && exit 1)
-          test -s assets/js/main.js.map || (echo "main.js.map missing or empty" && exit 1)
-          echo "Build output verified."
+      - name: Upload browser traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

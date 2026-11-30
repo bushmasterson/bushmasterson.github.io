@@ -169,6 +169,7 @@ export function initTerminalPage(): void {
         'controls',
         [
           'theme         toggle theme',
+          'ctrl+space    complete a command',
           'echo <text>   print text',
           'history       command history',
           'clear         clear screen',
@@ -390,7 +391,7 @@ export function initTerminalPage(): void {
       return;
     }
 
-    if (e.key === 'Tab') {
+    if (e.key === ' ' && e.ctrlKey) {
       e.preventDefault();
       const partial = input.value.trim();
       if (!partial) return;

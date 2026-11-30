@@ -1,4 +1,6 @@
 (function () {
+  document.documentElement.classList.add('js');
+
   try {
     var stored = localStorage.getItem('theme');
     var theme =

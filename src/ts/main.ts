@@ -10,7 +10,6 @@ import { initTerminalPage } from './features/terminal-page.js';
 import { initSnake } from './features/snake.js';
 import { initPlayer } from './features/player.js';
 import { initShortcuts } from './features/shortcuts.js';
-import { initTerminalFocusTrap } from './features/focus-trap.js';
 import { initNavActive } from './features/nav-active.js';
 
 const safe = (name: string, fn: () => void): void => {
@@ -39,5 +38,4 @@ safe('projects-filter', initProjectFilter);
 safe('terminal-page', initTerminalPage);
 safe('snake', initSnake);
 safe('player', initPlayer);
-safe('focus-trap', initTerminalFocusTrap);
 safe('nav-active', initNavActive);

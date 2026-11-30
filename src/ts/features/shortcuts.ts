@@ -1,7 +1,5 @@
 import { toggleTheme } from './theme.js';
 
-const TERMINAL_PATH = '/terminal';
-
 let goPressed = false;
 let goTimer = 0;
 
@@ -20,21 +18,14 @@ export function initShortcuts(): void {
   window.addEventListener('keydown', (e) => {
     if (isEditable(e.target)) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-    const key = e.key.toLowerCase();
-
-    if (e.key === 'Escape') {
-      const overlay = document.querySelector<HTMLElement>(
-        '.disco, #snake-gameover.is-visible',
-      );
-      if (overlay) {
-        document.dispatchEvent(new CustomEvent('overlay-close'));
-        return;
-      }
-      const active = document.activeElement as HTMLElement | null;
-      active?.blur();
+    if (
+      document.activeElement !== document.body &&
+      document.activeElement !== document.documentElement
+    ) {
       return;
     }
+
+    const key = e.key.toLowerCase();
 
     if (key === 'g') {
       goPressed = true;
@@ -47,7 +38,7 @@ export function initShortcuts(): void {
 
     if (goPressed && key === 't') {
       goPressed = false;
-      window.location.href = TERMINAL_PATH;
+      window.location.href = '/terminal/';
       return;
     }
 
