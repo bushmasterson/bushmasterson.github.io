@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   verify:
-    name: Verify
+    name: Lint, type, build
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
