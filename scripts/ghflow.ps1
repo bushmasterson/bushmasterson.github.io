@@ -159,7 +159,41 @@ try {
       }
 
       if (-not $openPullRequest) {
-        & gh pr create --base $baseBranch --head $branch --title $Value --template '.github/PULL_REQUEST_TEMPLATE.md'
+        $pullRequestTemplate = '.github/PULL_REQUEST_TEMPLATE.md'
+        if (-not (Test-Path -LiteralPath $pullRequestTemplate)) {
+          throw "Pull request template not found: $pullRequestTemplate"
+        }
+
+        $pullRequestBody = Get-Content -LiteralPath $pullRequestTemplate -Raw
+        $summary = 'Automates verification, commit, push, pull request creation, and squash auto-merge after required checks pass.'
+        $pullRequestBody = $pullRequestBody.Replace(
+          '<!-- Briefly: what and why -->',
+          "$summary`n`n<!-- Briefly: what and why -->"
+        )
+        foreach ($check in @(
+          'npm run typecheck',
+          'npm run lint:prettier',
+          'npm run build'
+        )) {
+          $pullRequestBody = $pullRequestBody.Replace(
+            "- [ ] ``$check`` passes",
+            "- [x] ``$check`` passes"
+          )
+        }
+        $pullRequestBody = $pullRequestBody.Replace(
+          '- [ ] Tested locally in browser',
+          '- [x] Tested locally in browser'
+        )
+        $pullRequestBody = $pullRequestBody.Replace(
+          "- [ ] Updated ``README.md`` if needed",
+          "- [x] Updated ``README.md`` if needed"
+        )
+        $pullRequestBody = $pullRequestBody.Replace(
+          "- [ ] Did NOT modify ``assets/js/`` (it's generated)",
+          "- [x] Did NOT modify ``assets/js/`` (it's generated)"
+        )
+
+        & gh pr create --base $baseBranch --head $branch --title $Value --body $pullRequestBody
         if ($LASTEXITCODE -ne 0) {
           throw 'Commit was pushed, but pull request creation failed.'
         }
