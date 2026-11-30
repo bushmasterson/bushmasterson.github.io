@@ -191,6 +191,9 @@ and this project adheres to
 - Nvmrc + changelog format + markdownlint config (#49) —
   [`b3a2170`](https://github.com/Bushmasterson/bushmasterson.github.io/commit/b3a21704b5e83f7bec35c611967b761dd5b1d028)
 
+- Update Actions to Node 24 runtimes (#125) —
+  [`3a0e9bb`](https://github.com/Bushmasterson/bushmasterson.github.io/commit/3a0e9bba250ee6db323a3202ca7879b4a1402773)
+
 ### ⬆️ Dependencies
 
 - **deps**: Sync lockfile after adding serve —
